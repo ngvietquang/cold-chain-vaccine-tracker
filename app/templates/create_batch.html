@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Create Batch | Cold Chain Traceability{% endblock %}
+
+{% block content %}
+<section class="card" style="max-width: 760px; margin: 0 auto;">
+    <h2 style="margin-top: 0;">Create New Vaccine Batch</h2>
+    <p class="muted">The Flask app will hash the batch metadata, send a blockchain transaction, store the TX hash, and show the result immediately.</p>
+
+    <form method="post" action="{{ url_for('create_batch') }}">
+        <label>Batch ID
+            <input type="text" name="batchId" placeholder="VAC2026-004" required>
+        </label>
+        <label>Product Name
+            <input type="text" name="productName" placeholder="Rabies Vaccine Delta" required>
+        </label>
+        <label>Manufacturer
+            <input type="text" name="manufacturer" placeholder="VN Pharma Biologics" required>
+        </label>
+        <div class="grid grid-2">
+            <label>Minimum Temperature (&deg;C)
+                <input type="number" name="minTemp" value="2" required>
+            </label>
+            <label>Maximum Temperature (&deg;C)
+                <input type="number" name="maxTemp" value="8" required>
+            </label>
+        </div>
+        <label>Creator
+            <input type="text" name="creator" value="Raspberry Pi Operator" required>
+        </label>
+        <label>Evidence URI
+            <input type="text" name="evidenceUri" value="ipfs://vac2026-004/create" required>
+        </label>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button type="submit">Create Batch On Chain</button>
+            <a class="button secondary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

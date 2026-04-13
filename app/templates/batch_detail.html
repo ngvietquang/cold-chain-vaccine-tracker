@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Batch {{ batch.batchId }} | Cold Chain Traceability{% endblock %}
+
+{% block content %}
+<section class="grid grid-2">
+    <div class="card">
+        <h2 style="margin-top: 0;">Batch Summary</h2>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Batch ID</th>
+                    <td>{{ batch.batchId }}</td>
+                </tr>
+                <tr>
+                    <th>Product</th>
+                    <td>{{ batch.productName }}</td>
+                </tr>
+                <tr>
+                    <th>Manufacturer</th>
+                    <td>{{ batch.manufacturer }}</td>
+                </tr>
+                <tr>
+                    <th>Temperature Range</th>
+                    <td>{{ batch.minTemp }}&deg;C to {{ batch.maxTemp }}&deg;C</td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        <span class="status-badge status-{{ batch.status|lower }}">
+                            {{ status_labels.get(batch.status, batch.status) }}
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Creator</th>
+                    <td>{{ batch.creator }}</td>
+                </tr>
+                <tr>
+                    <th>Created At</th>
+                    <td>{{ batch.createdAt }}</td>
+                </tr>
+                <tr>
+                    <th>Batch Hash</th>
+                    <td><div class="hash-box">{{ batch.batchHash }}</div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">Blockchain Snapshot</h2>
+        {% if on_chain_batch %}
+            <table>
+                <tbody>
+                    <tr>
+                        <th>On-chain status</th>
+                        <td>{{ status_labels.get(on_chain_batch.status, on_chain_batch.status) }}</td>
+                    </tr>
+                    <tr>
+                        <th>Creator address</th>
+                        <td><div class="hash-box">{{ on_chain_batch.creator }}</div></td>
+                    </tr>
+                    <tr>
+                        <th>On-chain hash</th>
+                        <td><div class="hash-box">{{ on_chain_batch.batchHash }}</div></td>
+                    </tr>
+                    <tr>
+                        <th>Event count</th>
+                        <td>{{ on_chain_events|length }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        {% else %}
+            <p class="muted">No on-chain data loaded. Start Hardhat node and deploy the contract.</p>
+        {% endif %}
+
+        <h3 style="margin-bottom: 8px;">Transaction Hashes</h3>
+        {% if batch.blockchainTxHashes %}
+            <div class="grid">
+                {% for tx_hash in batch.blockchainTxHashes %}
+                    <div class="hash-box">{{ tx_hash }}</div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">No transaction hashes stored yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="card" style="margin-top: 20px;">
+    <h2 style="margin-top: 0;">Action Panel</h2>
+    <div class="actions-grid">
+        <form method="post" action="{{ url_for('add_checkpoint', batch_id=batch.batchId) }}">
+            <h3 style="margin: 0;">Record Checkpoint</h3>
+            <label>Actor
+                <input type="text" name="actor" value="Cold Storage Hub" required>
+            </label>
+            <label>Temperature (&deg;C)
+                <input type="number" name="temperature" value="5" required>
+            </label>
+            <label>Evidence URI
+                <input type="text" name="evidenceUri" value="ipfs://{{ batch.batchId|lower }}/checkpoint-manual" required>
+            </label>
+            <label>Notes
+                <textarea name="notes">Checkpoint recorded from dashboard</textarea>
+            </label>
+            <button type="submit">Submit Checkpoint</button>
+        </form>
+
+        <form method="post" action="{{ url_for('add_violation', batch_id=batch.batchId) }}">
+            <h3 style="margin: 0;">Record Violation</h3>
+            <label>Actor
+                <input type="text" name="actor" value="Quality Inspector" required>
+            </label>
+            <label>Temperature (&deg;C)
+                <input type="number" name="temperature" value="12" required>
+            </label>
+            <label>Evidence URI
+                <input type="text" name="evidenceUri" value="ipfs://{{ batch.batchId|lower }}/violation-manual" required>
+            </label>
+            <label>Notes
+                <textarea name="notes">Temperature breach detected</textarea>
+            </label>
+            <button type="submit">Submit Violation</button>
+        </form>
+
+        <form method="post" action="{{ url_for('deliver_batch', batch_id=batch.batchId) }}">
+            <h3 style="margin: 0;">Confirm Delivery</h3>
+            <label>Actor
+                <input type="text" name="actor" value="Clinic Receiver" required>
+            </label>
+            <label>Evidence URI
+                <input type="text" name="evidenceUri" value="ipfs://{{ batch.batchId|lower }}/delivery" required>
+            </label>
+            <label>Notes
+                <textarea name="notes">Delivery confirmed at clinic</textarea>
+            </label>
+            <button type="submit">Confirm Delivery</button>
+        </form>
+
+        <form method="post" action="{{ url_for('reject_batch', batch_id=batch.batchId) }}">
+            <h3 style="margin: 0;">Reject Batch</h3>
+            <label>Actor
+                <input type="text" name="actor" value="Regulatory Inspector" required>
+            </label>
+            <label>Evidence URI
+                <input type="text" name="evidenceUri" value="ipfs://{{ batch.batchId|lower }}/rejection" required>
+            </label>
+            <label>Notes
+                <textarea name="notes">Batch rejected after compliance review</textarea>
+            </label>
+            <button type="submit">Reject Batch</button>
+        </form>
+    </div>
+</section>
+
+<section class="grid grid-2" style="margin-top: 20px;">
+    <div class="card">
+        <h2 style="margin-top: 0;">Event Timeline</h2>
+        <div class="grid">
+            {% for event in batch.events %}
+                <div class="timeline-item">
+                    <h4>{{ event_labels.get(event.eventType, event.eventType) }}</h4>
+                    <p style="margin: 0 0 6px;"><strong>Actor:</strong> {{ event.actor }}</p>
+                    <p style="margin: 0 0 6px;"><strong>Timestamp:</strong> {{ event.timestamp }}</p>
+                    <p style="margin: 0 0 6px;"><strong>Temperature:</strong> {{ event.temperature if event.temperature is not none else "-" }}</p>
+                    <p style="margin: 0 0 6px;"><strong>Evidence:</strong> {{ event.evidenceUri }}</p>
+                    <p style="margin: 0 0 10px;"><strong>Notes:</strong> {{ event.notes }}</p>
+                    <div class="hash-box">{{ event.eventHash }}</div>
+                </div>
+            {% else %}
+                <p class="muted">No events found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">Mock Temperature Logs</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Temp</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                    <tr>
+                        <td>{{ log.timestamp }}</td>
+                        <td>{{ log.temperature }}&deg;C</td>
+                        <td>{{ log.location }}</td>
+                        <td>{{ log.status }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4">No log data available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div style="margin-top: 18px;">
+            <a class="button" href="{{ url_for('verify_batch', batch_id=batch.batchId) }}">Verify Hash Integrity</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

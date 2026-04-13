@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cold Chain Traceability{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #eef3f8;
+            --surface: #ffffff;
+            --surface-alt: #f6f9fc;
+            --line: #d7e0ea;
+            --text: #1c2a39;
+            --muted: #5d7083;
+            --primary: #0f7b6c;
+            --primary-dark: #0a5a50;
+            --danger: #b3261e;
+            --success: #138a36;
+            --shadow: 0 12px 30px rgba(17, 43, 68, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: linear-gradient(160deg, #f3f7fb 0%, #e8f2f0 100%);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 18px 22px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: var(--shadow);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        .brand p {
+            margin: 4px 0 0;
+            color: var(--muted);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a,
+        .button,
+        button {
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .nav-links a.secondary,
+        .button.secondary,
+        button.secondary {
+            background: #dce9e6;
+            color: var(--primary-dark);
+        }
+
+        .nav-links a:hover,
+        .button:hover,
+        button:hover {
+            background: var(--primary-dark);
+        }
+
+        .nav-links a.secondary:hover,
+        .button.secondary:hover,
+        button.secondary:hover {
+            background: #c6ddd8;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .summary {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            margin-bottom: 20px;
+        }
+
+        .summary .metric {
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: var(--surface-alt);
+        }
+
+        .metric span {
+            display: block;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .metric strong {
+            font-size: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .status-created,
+        .status-in_transit {
+            background: #deefff;
+            color: #0c5a94;
+        }
+
+        .status-violated,
+        .status-rejected {
+            background: #fde4e1;
+            color: var(--danger);
+        }
+
+        .status-delivered {
+            background: #dff4e5;
+            color: var(--success);
+        }
+
+        .flash-list {
+            margin: 0 0 20px;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .flash {
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .flash.success {
+            border-color: #bde3c8;
+            background: #edf9f1;
+        }
+
+        .flash.error {
+            border-color: #edc0bb;
+            background: #fff2f0;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: #ffffff;
+            color: var(--text);
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .timeline-item {
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--surface-alt);
+        }
+
+        .timeline-item h4 {
+            margin: 0 0 6px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .hash-box {
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.86rem;
+            word-break: break-all;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: #f7fafc;
+        }
+
+        .verification-valid {
+            color: var(--success);
+        }
+
+        .verification-invalid {
+            color: var(--danger);
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                padding: 16px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <div class="brand">
+                <h1>Cold Chain Vaccine Traceability</h1>
+                <p>Flask + Hardhat + web3.py prototype for Raspberry Pi</p>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('dashboard', view='create') }}" class="secondary">Create Batch</a>
+            </nav>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash-list">
+                    {% for category, message in messages %}
+                        <li class="flash {{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

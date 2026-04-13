@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Cold Chain Traceability{% endblock %}
+
+{% block content %}
+<section class="summary">
+    <div class="metric">
+        <span>Total batches</span>
+        <strong>{{ batches|length }}</strong>
+    </div>
+    <div class="metric">
+        <span>Blockchain connection</span>
+        <strong>{{ "ONLINE" if blockchain_connected else "OFFLINE" }}</strong>
+    </div>
+    <div class="metric">
+        <span>Violated or rejected</span>
+        <strong>{{ risk_batches }}</strong>
+    </div>
+</section>
+
+<section class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+        <div>
+            <h2 style="margin: 0;">Batch Dashboard</h2>
+            <p class="muted" style="margin: 6px 0 0;">Prototype list of vaccine cold-chain batches stored locally and anchored on blockchain.</p>
+        </div>
+        <a class="button" href="{{ url_for('dashboard', view='create') }}">Create New Batch</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Batch ID</th>
+                <th>Product</th>
+                <th>Manufacturer</th>
+                <th>Temp Range</th>
+                <th>Status</th>
+                <th>Batch Hash</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for batch in batches %}
+                <tr>
+                    <td><strong>{{ batch.batchId }}</strong></td>
+                    <td>{{ batch.productName }}</td>
+                    <td>{{ batch.manufacturer }}</td>
+                    <td>{{ batch.minTemp }}&deg;C to {{ batch.maxTemp }}&deg;C</td>
+                    <td>
+                        <span class="status-badge status-{{ batch.status|lower }}">
+                            {{ status_labels.get(batch.status, batch.status) }}
+                        </span>
+                    </td>
+                    <td class="hash-box">{{ batch.batchHash[:18] if batch.batchHash else "-" }}...</td>
+                    <td>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <a class="button secondary" href="{{ url_for('batch_detail', batch_id=batch.batchId) }}">Detail</a>
+                            <a class="button" href="{{ url_for('verify_batch', batch_id=batch.batchId) }}">Verify</a>
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">No batch data found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

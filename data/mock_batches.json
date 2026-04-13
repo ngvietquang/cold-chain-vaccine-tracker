@@ -1,0 +1,397 @@
+[
+  {
+    "batchId": "VAC2026-001",
+    "productName": "COVID-19 Vaccine Alpha",
+    "manufacturer": "VN Pharma Biologics",
+    "minTemp": 2,
+    "maxTemp": 8,
+    "status": "REJECTED",
+    "creator": "VN Pharma Biologics",
+    "createdAt": "2026-04-01T08:00:00Z",
+    "batchHash": "fa9fc44d756cf472237c10158a701e007460ff5861f1c9708cd7a49288e968d2",
+    "blockchainTxHashes": [
+      "2aff8e80a736df3cb74a92ff35e672513d85eab661515082d57958582327ef33",
+      "ab75e5227021d3a574638a1f2152603bdcb4b03539e4c692464c3ff68cd821bd",
+      "676a4af754404efddb1f537232516f9a2dc3a0c3c17ef1b63368b36f3f1bfba5",
+      "2aff8e80a736df3cb74a92ff35e672513d85eab661515082d57958582327ef33",
+      "ab75e5227021d3a574638a1f2152603bdcb4b03539e4c692464c3ff68cd821bd",
+      "9c6aaac1ce8b952be6e6e7574ae63cf2c379710ef63a9dd461adc702f67bdcf9"
+    ],
+    "events": [
+      {
+        "eventType": "BATCH_CREATED",
+        "actor": "VN Pharma Biologics",
+        "timestamp": "2026-04-01T08:00:00Z",
+        "evidenceUri": "ipfs://vac2026-001/create",
+        "temperature": null,
+        "notes": "Prototype seed creation",
+        "eventHash": "7aabb4be484f617908391815dd8c210004a335731a416269287cc8f5e2c7b74b",
+        "txHash": "2aff8e80a736df3cb74a92ff35e672513d85eab661515082d57958582327ef33"
+      },
+      {
+        "eventType": "CHECKPOINT",
+        "actor": "Cold Storage Hub A",
+        "timestamp": "2026-04-01T12:00:00Z",
+        "evidenceUri": "ipfs://vac2026-001/checkpoint-1",
+        "temperature": 5,
+        "notes": "Warehouse checkpoint within safe range",
+        "eventHash": "01a76c01da0d60beb885b6275efd641b5472b45d6b9fdf88c30a94b4127f6d48",
+        "txHash": "ab75e5227021d3a574638a1f2152603bdcb4b03539e4c692464c3ff68cd821bd"
+      },
+      {
+        "eventType": "REJECTED",
+        "actor": "Regulatory Inspector",
+        "timestamp": "2026-04-07T03:02:22Z",
+        "evidenceUri": "ipfs://vac2026-001/rejection",
+        "temperature": null,
+        "notes": "Batch rejected after compliance review",
+        "txHash": "9c6aaac1ce8b952be6e6e7574ae63cf2c379710ef63a9dd461adc702f67bdcf9",
+        "eventHash": "bbc35bd41a8bd5c2004651fd33863bc01f27980f962c75a6ea029e145e121ad8"
+      }
+    ]
+  },
+  {
+    "batchId": "VAC2026-002",
+    "productName": "Hepatitis Vaccine Beta",
+    "manufacturer": "VN Pharma Biologics",
+    "minTemp": 2,
+    "maxTemp": 8,
+    "status": "REJECTED",
+    "creator": "VN Pharma Biologics",
+    "createdAt": "2026-04-02T09:30:00Z",
+    "batchHash": "967aa59fd2a3752e968d8788d97331a6fd84e61b00f88504d46e4c66eae11b55",
+    "blockchainTxHashes": [
+      "1719f9fff3ad412cfbd7a0f414c98c6df14b03c2104110b7174f7e85382956d5",
+      "0e29e488d688f1c3d1d72b8ee329bb23140ac41be0ef44528d92490952742da4",
+      "3141b4ae4ce28ab4a8a0ef3fe4117be99e82afadda4d0872db3b5c4df58aded1",
+      "4ee6a865c2497b4d1b2bb91fe1334c007f535413a0dd6c5fc6cf95bf22230658",
+      "4d6107e5f09378519fd7fd138ff0266e59e37ff4c31402df3c9013485bcaf7b1",
+      "7f4aa8ca0a4d60a2e412206379ec092e09cc523f0ca7004ca9cba821fb2d26bf",
+      "513d0bcfc202d349b54e7a67022482b0676f2b83663a626f4be6a7f42928668c",
+      "55d031d54535c5d94f702549c623d4cd1d041a9a0f909b9b0729d2c4a242e240"
+    ],
+    "events": [
+      {
+        "eventType": "BATCH_CREATED",
+        "actor": "VN Pharma Biologics",
+        "timestamp": "2026-04-02T09:30:00Z",
+        "evidenceUri": "ipfs://vac2026-002/create",
+        "temperature": null,
+        "notes": "Prototype seed creation",
+        "eventHash": "458878da3151ffd8460df114ab9c57c0549a255015f08c7b35a1ed90f651072c",
+        "txHash": "4d6107e5f09378519fd7fd138ff0266e59e37ff4c31402df3c9013485bcaf7b1"
+      },
+      {
+        "eventType": "CHECKPOINT",
+        "actor": "Transit Vehicle 02",
+        "timestamp": "2026-04-02T13:45:00Z",
+        "evidenceUri": "ipfs://vac2026-002/checkpoint-1",
+        "temperature": 6,
+        "notes": "Checkpoint before incident",
+        "eventHash": "7707ae0350e809a0bbbbe852432ea59861b485587b0f83d9218679a404c54e6a",
+        "txHash": "7f4aa8ca0a4d60a2e412206379ec092e09cc523f0ca7004ca9cba821fb2d26bf"
+      },
+      {
+        "eventType": "VIOLATION",
+        "actor": "Quality Inspector",
+        "timestamp": "2026-04-02T16:20:00Z",
+        "evidenceUri": "ipfs://vac2026-002/violation",
+        "temperature": 12,
+        "notes": "Container exceeded maximum threshold",
+        "eventHash": "27df265b5a554c4deae2ab5785284ef85c0946263e69b6387774f18429e36f56",
+        "txHash": "513d0bcfc202d349b54e7a67022482b0676f2b83663a626f4be6a7f42928668c"
+      },
+      {
+        "eventType": "REJECTED",
+        "actor": "Regulatory Inspector",
+        "timestamp": "2026-04-07T03:02:15Z",
+        "evidenceUri": "ipfs://vac2026-002/rejection",
+        "temperature": null,
+        "notes": "Batch rejected after compliance review",
+        "txHash": "55d031d54535c5d94f702549c623d4cd1d041a9a0f909b9b0729d2c4a242e240",
+        "eventHash": "572e79389d429dfcad490fe8374b496c8982bce2374546d3a678323dff25efee"
+      }
+    ]
+  },
+  {
+    "batchId": "VAC2026-003",
+    "productName": "Influenza Vaccine Gamma",
+    "manufacturer": "MedLab Hanoi",
+    "minTemp": 2,
+    "maxTemp": 8,
+    "status": "REJECTED",
+    "creator": "MedLab Hanoi",
+    "createdAt": "2026-04-03T07:15:00Z",
+    "batchHash": "9e17cca852b301426d88660ea800b2fa315ffeb80120dab1f197aa1131553017",
+    "blockchainTxHashes": [
+      "b679fa099738d4421a2a3dcec0233f2a445fb8fc539095a013d00d8ae586281b",
+      "ccba86693da4ed2296c19bc093c6d74777e89f56738a81a0d17040cdb738c116",
+      "17344c0252b7ae8b7dbb6e1fab654de68409a03e6e56d58d2de5ec50c938219d",
+      "f844cfebefc4ca8720646c9f0aea1ef38653cd4ec3d01e85b2d7c761f04978a3",
+      "388ba80e749484f926e3ec887dfe3b49d43204ad04dcf84eb5aabda4aa5b7e6c",
+      "c27b535d9ecc66a6a34ffc0b210463484830ac1abaf84b5da4834af618ffa40f",
+      "b93630443a8b8678716e072b9c48fc99386a5ee842b03297645e7a449675372f",
+      "bbde3a2797d0f01e2f611fb6737bccefa8b38075646006e08b08587352c474a3"
+    ],
+    "events": [
+      {
+        "eventType": "BATCH_CREATED",
+        "actor": "MedLab Hanoi",
+        "timestamp": "2026-04-03T07:15:00Z",
+        "evidenceUri": "ipfs://vac2026-003/create",
+        "temperature": null,
+        "notes": "Prototype seed creation",
+        "eventHash": "5c67d4065be3eaef6ee08fd33822438246d5c09ccffff7b6cc1e95c5c1a5a147",
+        "txHash": "388ba80e749484f926e3ec887dfe3b49d43204ad04dcf84eb5aabda4aa5b7e6c"
+      },
+      {
+        "eventType": "CHECKPOINT",
+        "actor": "Transit Vehicle 07",
+        "timestamp": "2026-04-03T11:00:00Z",
+        "evidenceUri": "ipfs://vac2026-003/checkpoint-1",
+        "temperature": 9,
+        "notes": "Borderline checkpoint before rejection",
+        "eventHash": "d22ea613e8f1f89f146579f100afa6ee748e027d38c3ffc07d925772cbf82ea8",
+        "txHash": "c27b535d9ecc66a6a34ffc0b210463484830ac1abaf84b5da4834af618ffa40f"
+      },
+      {
+        "eventType": "VIOLATION",
+        "actor": "Quality Inspector",
+        "timestamp": "2026-04-03T12:30:00Z",
+        "evidenceUri": "ipfs://vac2026-003/violation",
+        "temperature": 14,
+        "notes": "Severe breach detected",
+        "eventHash": "b02f485215b5d4e770fc8fd89c21fd002edb069ecaffa055b4afa8d159d954c2",
+        "txHash": "b93630443a8b8678716e072b9c48fc99386a5ee842b03297645e7a449675372f"
+      },
+      {
+        "eventType": "REJECTED",
+        "actor": "Regulatory Inspector",
+        "timestamp": "2026-04-03T13:10:00Z",
+        "evidenceUri": "ipfs://vac2026-003/rejected",
+        "temperature": null,
+        "notes": "Batch rejected after audit",
+        "eventHash": "c585e8213b66d6fdaf74815008e6c5e5703bf76ee0c5e0e20c241a70c0003572",
+        "txHash": "bbde3a2797d0f01e2f611fb6737bccefa8b38075646006e08b08587352c474a3"
+      }
+    ]
+  },
+  {
+    "batchId": "123",
+    "productName": "123",
+    "manufacturer": "123",
+    "minTemp": 2,
+    "maxTemp": 8,
+    "status": "DELIVERED",
+    "creator": "Raspberry Pi Operator",
+    "createdAt": "2026-04-07T03:03:08Z",
+    "batchHash": "63ee2ccd7736275ec97cbf7ef3eff09ef805f25bd60fde04d17682bafce63472",
+    "blockchainTxHashes": [
+      "39eba269367c644907aa9fb2b15d471032edcc2fbaf6974bd73469e6934c64e4",
+      "085e4aa33f4cc7c3464610df940679bfd6e288d61a4b2b22ef137083de880e63",
+      "1875539ae8f3d2c0f7911ebbbd052a4a2d5f75afd4a34ccf16f13b06d15a7680",
+      "72d2287e20eb6d8f8a5769e2f38667953a6a15ab906183478c94494f8e4757a0",
+      "a27f27a95fa46781b99dc682a2cf524808caacef76c9a1dff33880707ed7a838",
+      "0a6a95936bde087473010b29beee04438737a00db582fd96e8c589688dc4f002",
+      "996505989ef65d97459ca5d974ba487b71957fe84e19544a017f2623e64265da",
+      "72d2287e20eb6d8f8a5769e2f38667953a6a15ab906183478c94494f8e4757a0"
+    ],
+    "events": [
+      {
+        "eventType": "BATCH_CREATED",
+        "actor": "Raspberry Pi Operator",
+        "timestamp": "2026-04-07T03:03:08Z",
+        "evidenceUri": "ipfs://vac2026-004/create",
+        "temperature": null,
+        "notes": "Batch created from Flask dashboard",
+        "txHash": "a27f27a95fa46781b99dc682a2cf524808caacef76c9a1dff33880707ed7a838",
+        "eventHash": "57ee79d666a2da8a8bd875a51e74e5d583ae3d942a9822aeb57fa584523899e7"
+      },
+      {
+        "eventType": "VIOLATION",
+        "actor": "Quality Inspector",
+        "timestamp": "2026-04-07T03:03:19Z",
+        "evidenceUri": "ipfs://123/violation-manual",
+        "temperature": 12,
+        "notes": "Temperature breach detected",
+        "txHash": "0a6a95936bde087473010b29beee04438737a00db582fd96e8c589688dc4f002",
+        "eventHash": "2ff5f726d9a1b7173af52df601a0db18beb5d84731ffbd3b2b89f68084105d65"
+      },
+      {
+        "eventType": "CHECKPOINT",
+        "actor": "Cold Storage Hub",
+        "timestamp": "2026-04-07T03:03:23Z",
+        "evidenceUri": "ipfs://123/checkpoint-manual",
+        "temperature": 5,
+        "notes": "Checkpoint recorded from dashboard",
+        "txHash": "996505989ef65d97459ca5d974ba487b71957fe84e19544a017f2623e64265da",
+        "eventHash": "26df0568d386f418f0900bdfa5353ec286b8cb7acd56210b3c2220a1d0571689"
+      },
+      {
+        "eventType": "DELIVERED",
+        "actor": "abd",
+        "timestamp": "2026-04-07T03:03:37Z",
+        "evidenceUri": "ipfs://123/delivery",
+        "temperature": null,
+        "notes": "Delivery confirmed at clinic",
+        "txHash": "72d2287e20eb6d8f8a5769e2f38667953a6a15ab906183478c94494f8e4757a0",
+        "eventHash": "9424f7d6eabe6449d3a3d12cf618f42f3e8e8b35b4845b6b48d00ed2d20a135b"
+      }
+    ]
+  },
+  {
+    "batchId": "avc",
+    "productName": "xyz",
+    "manufacturer": "vn",
+    "minTemp": 2,
+    "maxTemp": 8,
+    "status": "DELIVERED",
+    "creator": "Raspberry Pi Operator",
+    "createdAt": "2026-04-13T06:45:02Z",
+    "batchHash": "173194803996ad16bd5f89a8828e6410267ceeac8e927836c142107e3baeb788",
+    "blockchainTxHashes": [
+      "2e260e3e7e8b34730f9187ba200a2394a438bbeba304bd56495321dcade4a162",
+      "336ec63258fb410a09af03db028a5bb49b6806c29fb8ac05d34af36169f8e51e",
+      "630dafe92dbf312d732924158dbbb9d44258bdea727d83028a368f5c0a5f4e0e"
+    ],
+    "events": [
+      {
+        "eventType": "BATCH_CREATED",
+        "actor": "Raspberry Pi Operator",
+        "timestamp": "2026-04-13T06:45:02Z",
+        "evidenceUri": "ipfs://vac2026-004/create",
+        "temperature": null,
+        "notes": "Batch created from Flask dashboard",
+        "txHash": "2e260e3e7e8b34730f9187ba200a2394a438bbeba304bd56495321dcade4a162",
+        "eventHash": "d8ead6d5f3b335af5855085a68fdf56b1613aeb7db4574ede86750adb03b931d"
+      },
+      {
+        "eventType": "CHECKPOINT",
+        "actor": "Cold Storage Hub",
+        "timestamp": "2026-04-13T06:45:13Z",
+        "evidenceUri": "ipfs://avc/checkpoint-manual",
+        "temperature": 5,
+        "notes": "Checkpoint recorded from dashboard",
+        "txHash": "336ec63258fb410a09af03db028a5bb49b6806c29fb8ac05d34af36169f8e51e",
+        "eventHash": "65f38d3f8a76e5e0cbea727bfce1ea6dd422fdd45b9fceaef458a9b338a5d873"
+      },
+      {
+        "eventType": "DELIVERED",
+        "actor": "Clinic Receiver",
+        "timestamp": "2026-04-13T06:45:34Z",
+        "evidenceUri": "ipfs://avc/delivery",
+        "temperature": null,
+        "notes": "Delivery confirmed at clinic",
+        "txHash": "630dafe92dbf312d732924158dbbb9d44258bdea727d83028a368f5c0a5f4e0e",
+        "eventHash": "df78fb59bdf97b6627335364dad78939f37e43c384819dcc74f043ac06b5e22a"
+      }
+    ]
+  },
+  {
+    "batchId": "quang",
+    "productName": "vacxin",
+    "manufacturer": "vn",
+    "minTemp": 2,
+    "maxTemp": 8,
+    "status": "DELIVERED",
+    "creator": "Raspberry Pi Operator",
+    "createdAt": "2026-04-13T06:52:15Z",
+    "batchHash": "2b1c33a11d9e7f7890b6ea9735fc2ae2f054d30cb349391b9070dea0e886d08e",
+    "blockchainTxHashes": [
+      "81f84e7776a6d35b4fa68964d2bdca3fc0a458bc0961a446580eae60d377b318",
+      "e4f600a041697ab89ae56531ba5a885722df6a52b0ee3e03aef6e2f796c3323b",
+      "388d41224fd534e8b1e03d33bf1729d858cb3cf5e0f5a6b76dca238e9d969fc8",
+      "863f16acd8260c5b4bfcddd38e39b9ddd923a96d6af96dddb898f7701fb0540e"
+    ],
+    "events": [
+      {
+        "eventType": "BATCH_CREATED",
+        "actor": "Raspberry Pi Operator",
+        "timestamp": "2026-04-13T06:52:15Z",
+        "evidenceUri": "ipfs://vac2026-004/create",
+        "temperature": null,
+        "notes": "Batch created from Flask dashboard",
+        "txHash": "81f84e7776a6d35b4fa68964d2bdca3fc0a458bc0961a446580eae60d377b318",
+        "eventHash": "2adc01c188304dcbcddfa51799bd4683c3a2e231c0c7c056c6190b2d1aa938e2"
+      },
+      {
+        "eventType": "CHECKPOINT",
+        "actor": "Cold Storage Hub",
+        "timestamp": "2026-04-13T06:52:39Z",
+        "evidenceUri": "ipfs://quang/checkpoint-manual",
+        "temperature": 13,
+        "notes": "Checkpoint recorded from dashboard",
+        "txHash": "e4f600a041697ab89ae56531ba5a885722df6a52b0ee3e03aef6e2f796c3323b",
+        "eventHash": "ef6fb66662005505b81e304a1eef852a8f91be71ac6b1ad2dad20dd1d86d6ef0"
+      },
+      {
+        "eventType": "VIOLATION",
+        "actor": "Quality Inspector",
+        "timestamp": "2026-04-13T06:52:54Z",
+        "evidenceUri": "ipfs://quang/violation-manual",
+        "temperature": 9,
+        "notes": "Temperature breach detected",
+        "txHash": "388d41224fd534e8b1e03d33bf1729d858cb3cf5e0f5a6b76dca238e9d969fc8",
+        "eventHash": "c27d1a07ea7f51739c252578cfbda0a48f077b34b633f29a1dbfe47fd4809720"
+      },
+      {
+        "eventType": "DELIVERED",
+        "actor": "Clinic Receiver",
+        "timestamp": "2026-04-13T06:53:27Z",
+        "evidenceUri": "ipfs://quang/delivery",
+        "temperature": null,
+        "notes": "Delivery confirmed at clinic",
+        "txHash": "863f16acd8260c5b4bfcddd38e39b9ddd923a96d6af96dddb898f7701fb0540e",
+        "eventHash": "ebad7df4bec4ac9d42d8aaead7d3b55b9a65cf86e7a2c2c73dc66bdb5de4c606"
+      }
+    ]
+  },
+  {
+    "batchId": "abh",
+    "productName": "123vn",
+    "manufacturer": "vn",
+    "minTemp": 2,
+    "maxTemp": 8,
+    "status": "DELIVERED",
+    "creator": "Raspberry Pi Operator",
+    "createdAt": "2026-04-13T07:03:43Z",
+    "batchHash": "4c983c77c0b62a448740e015bc79ae6eb5b8890ee891422571f5beeb28a988ab",
+    "blockchainTxHashes": [
+      "85c14689f2e9d8a282436adae4d322ff7ef7996afe5bc8841dbadcc2d9d6ede3",
+      "daca26aac1f9ae735614ef4da7d437f4abc6760f0a936824dce823bf311020ac",
+      "ddb6cf8d542040341ddb172dea38412afa4ac900012add5489d55eda65470c5a"
+    ],
+    "events": [
+      {
+        "eventType": "BATCH_CREATED",
+        "actor": "Raspberry Pi Operator",
+        "timestamp": "2026-04-13T07:03:43Z",
+        "evidenceUri": "ipfs://vac2026-004/create",
+        "temperature": null,
+        "notes": "Batch created from Flask dashboard",
+        "txHash": "85c14689f2e9d8a282436adae4d322ff7ef7996afe5bc8841dbadcc2d9d6ede3",
+        "eventHash": "cb1538a58b8051a15b13076dca2410346ccd86df850a3f33ccffa98d1ca69606"
+      },
+      {
+        "eventType": "CHECKPOINT",
+        "actor": "Cold Storage Hub",
+        "timestamp": "2026-04-13T07:03:48Z",
+        "evidenceUri": "ipfs://abh/checkpoint-manual",
+        "temperature": 5,
+        "notes": "Checkpoint recorded from dashboard",
+        "txHash": "daca26aac1f9ae735614ef4da7d437f4abc6760f0a936824dce823bf311020ac",
+        "eventHash": "9c477d152e04c0469071fee0a374d8ff5eb7c834304d7947f47f4eaf58b3c515"
+      },
+      {
+        "eventType": "DELIVERED",
+        "actor": "Clinic Receiver",
+        "timestamp": "2026-04-13T07:03:52Z",
+        "evidenceUri": "ipfs://abh/delivery",
+        "temperature": null,
+        "notes": "Delivery confirmed at clinic",
+        "txHash": "ddb6cf8d542040341ddb172dea38412afa4ac900012add5489d55eda65470c5a",
+        "eventHash": "3511bc801aea441adf816578174c837646583c0f85c0cc084b4148f921eecaf7"
+      }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "C:\\Dev_Python\\QLKhoLanh\\blockchain\\contracts\\ColdChainTraceability.sol": {
+      "lastModificationDate": 1775616128229,
+      "contentHash": "ce9ebc0607759f02d4ad9d0408fad6d4",
+      "sourceName": "contracts/ColdChainTraceability.sol",
+      "solcConfig": {
+        "version": "0.8.20",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.20"
+      ],
+      "artifacts": [
+        "ColdChainTraceability"
+      ]
+    }
+  }
+}

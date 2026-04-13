@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Verify {{ batch.batchId }} | Cold Chain Traceability{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div>
+            <h2 style="margin: 0;">Verification Result: {{ batch.batchId }}</h2>
+            <p class="muted" style="margin: 6px 0 0;">Checks local payload hash and compares it with blockchain bytes32 values.</p>
+        </div>
+        <div class="{{ 'verification-valid' if overall_valid else 'verification-invalid' }}" style="font-size: 1.5rem; font-weight: 700;">
+            {{ "VALID" if overall_valid else "TAMPERED" }}
+        </div>
+    </div>
+</section>
+
+<section class="grid grid-2" style="margin-top: 20px;">
+    <div class="card">
+        <h3 style="margin-top: 0;">Batch Hash Check</h3>
+        <p><strong>Local record valid:</strong> {{ "YES" if batch_local_valid else "NO" }}</p>
+        <p><strong>Blockchain available:</strong> {{ "YES" if on_chain_available else "NO" }}</p>
+        <p><strong>Blockchain match:</strong> {{ "YES" if batch_chain_valid else "NO" }}</p>
+        <p><strong>Stored local hash</strong></p>
+        <div class="hash-box">{{ local_batch_hash }}</div>
+        <p><strong>Calculated local hash</strong></p>
+        <div class="hash-box">{{ generated_batch_hash }}</div>
+        <p><strong>On-chain hash</strong></p>
+        <div class="hash-box">{{ chain_batch_hash if chain_batch_hash else "Unavailable" }}</div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top: 0;">Status Summary</h3>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Batch ID</th>
+                    <td>{{ batch.batchId }}</td>
+                </tr>
+                <tr>
+                    <th>Product</th>
+                    <td>{{ batch.productName }}</td>
+                </tr>
+                <tr>
+                    <th>Local Status</th>
+                    <td>{{ batch.status }}</td>
+                </tr>
+                <tr>
+                    <th>Event Count</th>
+                    <td>{{ batch.events|length }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="margin-top: 18px;">
+            <a class="button secondary" href="{{ url_for('batch_detail', batch_id=batch.batchId) }}">Back to Detail</a>
+        </div>
+    </div>
+</section>
+
+<section class="card" style="margin-top: 20px;">
+    <h3 style="margin-top: 0;">Event Hash Verification</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Event Type</th>
+                <th>Actor</th>
+                <th>Local Check</th>
+                <th>Chain Check</th>
+                <th>Stored Hash</th>
+                <th>Calculated Hash</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in event_results %}
+                <tr>
+                    <td>{{ item.index }}</td>
+                    <td>{{ event_labels.get(item.eventType, item.eventType) }}</td>
+                    <td>{{ item.actor }}</td>
+                    <td class="{{ 'verification-valid' if item.localValid else 'verification-invalid' }}">
+                        {{ "MATCH" if item.localValid else "MISMATCH" }}
+                    </td>
+                    <td class="{{ 'verification-valid' if item.chainValid else 'verification-invalid' }}">
+                        {{ "MATCH" if item.chainValid else "MISMATCH" }}
+                    </td>
+                    <td><div class="hash-box">{{ item.storedHash }}</div></td>
+                    <td><div class="hash-box">{{ item.calculatedHash }}</div></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">No event data found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
